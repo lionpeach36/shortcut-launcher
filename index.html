@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>단축어 실행</title>
+<style>
+  body { font-family: -apple-system, sans-serif; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100vh; margin:0; gap:16px; background:#111; color:#eee; text-align:center; padding:24px; box-sizing:border-box; }
+  a.btn { display:inline-block; padding:16px 28px; border-radius:14px; background:#3a7afe; color:#fff; text-decoration:none; font-size:18px; font-weight:600; }
+  p { color:#aaa; margin:0; }
+</style>
+</head>
+<body>
+  <div id="title" style="font-size:20px;font-weight:600;"></div>
+  <a id="go" class="btn" href="#">단축어 실행</a>
+  <p id="hint">자동으로 넘어가지 않으면 버튼을 눌러 주세요.</p>
+<script>
+  // 사용법: index.html?name=단축어이름  (선택: &text=넘길글자)
+  var q = new URLSearchParams(location.search);
+  var name = q.get("name");
+  var text = q.get("text");
+  var title = document.getElementById("title");
+  var go = document.getElementById("go");
+  if (!name) {
+    title.textContent = "단축어 이름이 없어요";
+    go.style.display = "none";
+    document.getElementById("hint").textContent = "주소 끝에 ?name=단축어이름 을 붙여 주세요.";
+  } else {
+    var url = "shortcuts://run-shortcut?name=" + encodeURIComponent(name);
+    if (text) url += "&input=text&text=" + encodeURIComponent(text);
+    title.textContent = "「" + name + "」 실행";
+    go.href = url;
+    setTimeout(function () { location.href = url; }, 300);
+  }
+</script>
+</body>
+</html>
